@@ -1,5 +1,7 @@
+import os
+
+import click
 from flask import Flask
-from .config import Config
 from flask_cors import CORS
 from .models import db
 from .routes import patient_bp, doctor_bp, treatment_item_bp, patient_doctor_bp, patient_treatment_item_bp, \
@@ -7,11 +9,16 @@ from .routes import patient_bp, doctor_bp, treatment_item_bp, patient_doctor_bp,
 from .routes.Charge import charge_bp
 from .routes.Drug_Info import drug_info_bp
 from .routes.Patient_Drug_Info import patient_drug_info_bp
-from .utils.my_custom_json_encoder import SQLAJSONEncoder
+from .services.User_Login import add_user_login
+from .utils.my_custom_json_encoder import SQLAJSONProvider
 
 def create_app():
     app = Flask(__name__)  # 创建 Flask 应用实例
-    app.config.from_object(Config)  # 加载配置
+    app.config.from_mapping(
+        SECRET_KEY=os.environ.get('SECRET_KEY'),
+        SQLALCHEMY_DATABASE_URI=os.environ.get('DATABASE_URL') or 'sqlite:///clinic.sqlite3',
+        SQLALCHEMY_ENGINE_OPTIONS={'pool_pre_ping': True, 'hide_parameters': True},
+    )
 
     db.init_app(app)  # 初始化数据库
 
@@ -28,7 +35,23 @@ def create_app():
 
     CORS(app)  # 允许跨域请求
 
-    app.json_encoder = SQLAJSONEncoder  # 设置自定义 JSON 编码器
+    app.json = SQLAJSONProvider(app)
+
+    @app.cli.command('init-db')
+    def init_db():
+        """Create any missing clinic tables."""
+        db.create_all()
+        click.echo('数据库表已就绪。')
+
+    @app.cli.command('create-user')
+    @click.argument('username')
+    @click.password_option()
+    def create_user(username, password):
+        """Create a local login account."""
+        if not username.strip() or not password:
+            raise click.ClickException('请输入用户名和非空密码。')
+        if not add_user_login(username, password):
+            raise click.ClickException('用户创建失败，请检查数据库或用户名是否已存在。')
 
     return app
 

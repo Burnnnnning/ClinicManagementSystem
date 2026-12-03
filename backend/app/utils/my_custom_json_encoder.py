@@ -1,9 +1,11 @@
-from eve.io.base import BaseJSONEncoder
 from datetime import timedelta
 
+from flask.json.provider import DefaultJSONProvider
 
-class SQLAJSONEncoder(BaseJSONEncoder):
-    def default(self, obj):
+
+class SQLAJSONProvider(DefaultJSONProvider):
+    @staticmethod
+    def default(obj):
         if isinstance(obj, timedelta):
             return str(obj)
-        return super(SQLAJSONEncoder, self).default(obj)
+        return DefaultJSONProvider.default(obj)

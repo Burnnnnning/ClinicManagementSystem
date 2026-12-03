@@ -1,4 +1,3 @@
-# 门诊管理系统-后端
+# 门诊管理系统后端
 
-## 说明
-此处为后端代码，对应前端前往[门诊管理系统-前端](https://github.com/Burnnnnning/MenzhenManagementSystem-frontend)
+Flask API 与 SQLAlchemy 数据模型。安装依赖、初始化数据库和启动服务的命令见[仓库根目录的运行说明](../README.md#本地运行)。

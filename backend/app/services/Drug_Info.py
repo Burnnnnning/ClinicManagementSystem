@@ -23,15 +23,15 @@ def get_all_drug_infos():
 
 # 查询药品信息
 def get_drug_info(drug_name):
-    session = MyDatabase.get_session()
-    drug = session.query(
-        Drug_Info.Drug_Number,
-        Drug_Info.Drug_Name,
-        Drug_Info.Drug_Price,
-        Drug_Info.Drug_Production_Date
-    ).filter(Drug_Info.Drug_Name == drug_name).all()
-    drug_dict = [dict(drug._mapping) for drug in drug]
-    return drug_dict
+    with MyDatabase.get_session() as session:
+        drug = session.query(
+            Drug_Info.Drug_Number,
+            Drug_Info.Drug_Name,
+            Drug_Info.Drug_Price,
+            Drug_Info.Drug_Production_Date
+        ).filter(Drug_Info.Drug_Name == drug_name).all()
+        drug_dict = [dict(drug._mapping) for drug in drug]
+        return drug_dict
 
 # 增加药品信息
 def add_drug_info(drug_number, drug_name=None, drug_price=None, drug_production_date=None):

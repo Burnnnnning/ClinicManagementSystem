@@ -22,15 +22,15 @@ def get_all_treatment_items():
 
 # 按照诊疗项目名称查询诊疗项目信息
 def get_treatment_item_by_item_number(item_name):
-    session = MyDatabase.get_session()
-    treatment_item = session.query(
-        Treatment_Item.Item_Number,
-        Treatment_Item.Item_Name,
-        Treatment_Item.Price
-    ).filter(Treatment_Item.Item_Name == item_name).all()
-    # 将查询结果转换为字典 ._mapping是行对象的一个属性
-    treatment_item_dict = [dict(treatment_item._mapping) for treatment_item in treatment_item]
-    return treatment_item_dict
+    with MyDatabase.get_session() as session:
+        treatment_item = session.query(
+            Treatment_Item.Item_Number,
+            Treatment_Item.Item_Name,
+            Treatment_Item.Price
+        ).filter(Treatment_Item.Item_Name == item_name).all()
+        # 将查询结果转换为字典 ._mapping是行对象的一个属性
+        treatment_item_dict = [dict(treatment_item._mapping) for treatment_item in treatment_item]
+        return treatment_item_dict
 
 
 # 增加诊疗项目信息

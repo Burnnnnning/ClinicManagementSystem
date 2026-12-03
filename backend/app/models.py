@@ -55,7 +55,7 @@ class Patient_Treatment_Item(db.Model):
 class User_Login(db.Model):
     __tablename__ = 'User_Login'
     User_Number = db.Column(db.Integer, primary_key=True)
-    Username = db.Column(db.String(255), nullable=False)
+    Username = db.Column(db.String(255), nullable=False, unique=True)
     Password = db.Column(db.String(255), nullable=False)
 
 # 药品信息表

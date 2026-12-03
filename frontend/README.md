@@ -1,4 +1,3 @@
-# 门诊管理系统-前端
+# 门诊管理系统前端
 
-## 说明
-此处为前端代码，对应后端前往[门诊管理系统-后端](https://github.com/Burnnnnning/MenzhenManagementSystem-backend)
+Vue 3 与 Element Plus 管理界面。安装依赖、启动开发服务器和构建的命令见[仓库根目录的运行说明](../README.md#本地运行)。

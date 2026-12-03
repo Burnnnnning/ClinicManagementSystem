@@ -4,10 +4,7 @@ module.exports = defineConfig({
   devServer: {
     proxy: {
       '/api': {
-        // 本地运行时，将请求代理到后端服务器
-        target: 'http://localhost:5000',
-        // 生产环境时，将请求代理到后端服务器
-        // target: 'http://127.0.0.1:5000',
+        target: 'http://127.0.0.1:5001',
         changeOrigin: true,
         pathRewrite: {
           '^/api': ''

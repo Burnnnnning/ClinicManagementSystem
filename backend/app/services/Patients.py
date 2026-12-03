@@ -29,20 +29,20 @@ def get_all_patients():
 
 # 按照患者姓名查询患者信息
 def get_patient(name):
-    session = MyDatabase.get_session()
-    patient = session.query(
-        Patient.Patient_Number,
-        Patient.ID_Card_Number,
-        Patient.Name,
-        Patient.Age,
-        Patient.Gender,
-        Patient.Symptom,
-        Patient.Contact_Info,
-        Patient.Medical_Insurance
-    ).filter(Patient.Name == name).all()
-    # 将查询结果转换为字典 ._mapping是行对象的一个属性
-    patient_dict = [dict(patient._mapping) for patient in patient]
-    return patient_dict
+    with MyDatabase.get_session() as session:
+        patient = session.query(
+            Patient.Patient_Number,
+            Patient.ID_Card_Number,
+            Patient.Name,
+            Patient.Age,
+            Patient.Gender,
+            Patient.Symptom,
+            Patient.Contact_Info,
+            Patient.Medical_Insurance
+        ).filter(Patient.Name == name).all()
+        # 将查询结果转换为字典 ._mapping是行对象的一个属性
+        patient_dict = [dict(patient._mapping) for patient in patient]
+        return patient_dict
 
 # 增加患者信息
 def add_patient(patient_number, id_card_number=None, name=None, age=None, gender=None, symptom=None, contact_info=None, medical_insurance=None):

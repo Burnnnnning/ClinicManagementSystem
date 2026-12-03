@@ -3,13 +3,13 @@ from app.utils.db_database import MyDatabase
 
 # 检验登录信息
 def check_login(Username, password):
-    session = MyDatabase.get_session()
-    user_login = session.query(User_Login).filter(User_Login.Username == Username).first()
-    if user_login is None:
-        return False
-    if user_login.Password != password:
-        return False
-    return True
+    with MyDatabase.get_session() as session:
+        user_login = session.query(User_Login).filter(User_Login.Username == Username).first()
+        if user_login is None:
+            return False
+        if user_login.Password != password:
+            return False
+        return True
 
 # 获取所有用户
 def get_all_user_logins():
