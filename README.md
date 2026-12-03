@@ -9,9 +9,18 @@
 
 ## 本地运行
 
-需要 Python 3.9 或更新版本，以及 Node.js 22 和 npm。以下命令从仓库根目录开始执行，适用于 macOS 和 Linux。
+需要 Python 3.9 或更新版本，以及 Node.js 22 和 npm。以下命令适用于 macOS 和 Linux。
 
-### 1. 初始化并启动后端
+### 1. 获取代码
+
+用有仓库访问权限的 GitHub 账号克隆项目。
+
+```bash
+git clone https://github.com/Burnnnnning/ClinicManagementSystem.git
+cd ClinicManagementSystem
+```
+
+### 2. 初始化并启动后端
 
 ```bash
 cd backend
@@ -25,7 +34,7 @@ python run.py
 
 `create-user` 会提示输入并确认本地演示密码。首次启动时数据库为空，账号由你创建。默认 SQLite 文件位于 `backend/instance/clinic.sqlite3`。`init-db` 只创建缺失的表，可以重复运行。后端监听 `127.0.0.1:5001`。
 
-### 2. 启动前端
+### 3. 启动前端
 
 另开一个终端，从仓库根目录启动前端。
 
@@ -57,11 +66,13 @@ export DATABASE_URL='mssql+pyodbc://USER:PASSWORD@HOST:1433/DATABASE?driver=ODBC
 
 本项目保留了课程演示的账号处理方式，密码以明文存储。请仅在本地使用测试账号与虚构数据。
 
-## 来源与许可证
+## 提交历史与许可证
 
-前端和后端来自两个旧仓库，提交历史已迁入对应目录。迁移时从历史清除了硬编码连接配置、含患者与登录样例的 SQL、编辑器快照和 Python 缓存，因此原提交的 ID 已变更。
+前后端代码和迁移后的提交历史都在本仓库中。可在仓库根目录按目录查看历史。
 
-源仓库均未附项目许可证，合并仓库也未新增许可证。
+```bash
+git log -- backend/
+git log -- frontend/
+```
 
-- [原后端仓库](https://github.com/Burnnnnning/MenzhenManagementSystem-backend)
-- [原前端仓库](https://github.com/Burnnnnning/MenzhenManagementSystem-frontend)
+迁移时从历史清除了硬编码连接配置、含患者与登录样例的 SQL、编辑器快照和 Python 缓存，因此原提交的 ID 已变更。项目未附许可证。
