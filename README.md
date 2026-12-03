@@ -66,13 +66,3 @@ export DATABASE_URL='mssql+pyodbc://USER:PASSWORD@HOST:1433/DATABASE?driver=ODBC
 
 本项目保留了课程演示的账号处理方式，密码以明文存储。请仅在本地使用测试账号与虚构数据。
 
-## 提交历史与许可证
-
-前后端代码和迁移后的提交历史都在本仓库中。可在仓库根目录按目录查看历史。
-
-```bash
-git log -- backend/
-git log -- frontend/
-```
-
-迁移时从历史清除了硬编码连接配置、含患者与登录样例的 SQL、编辑器快照和 Python 缓存，因此原提交的 ID 已变更。项目未附许可证。
